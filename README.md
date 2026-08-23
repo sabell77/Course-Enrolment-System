@@ -46,6 +46,33 @@ All secured endpoints require an `Authorization: Bearer <JWT_TOKEN>` header.
   "username": "emily@student.com",
   "password": "password123"
 }
+```
 
 ### 2. Course Management
+| Method | Endpoint | Auth | Description |
+| :--- | :--- | :---: | :--- |
+| `GET` | `/api/courses` | 🔒 | Retrieve all available courses with capacities and metadata |
+| `GET` | `/api/enrolments/drop` | 🔒 | Drop an active course for the authenticated student |
 
+### 3. Enrolment Operations
+| Method | Endpoint | Auth | Description |
+| :--- | :--- | :---: | :--- |
+| `POST` | `/api/enrolments/enrol` | 🔒 | Enrol authenticated student into a course |
+| `POST` | `/api/enrolments/drop` | 🔒 | Drop an active course for the authenticated student |
+| `GET` | `/api/enrolments/my-courses` | 🔒 | Retrieve list of all enrolled courses for authenticated student |
+| `GET` | `/api/enrolments/timetable` | 🔒 | Retrieve dynamic class schedule and timetable for student |
+
+#### **Sample Request (`POST /api/enrolments/enrol`)**
+```json
+{
+  "courseId": "6a8a58ca4745012502ae6ee7",
+  "studentName": "Emily Wong"
+}
+```
+
+#### **Sample Request (`POST /api/enrolments/drop`)**
+```json
+{
+  "courseId": "6a8a58ca4745012502ae6ee7"
+}
+```
