@@ -1,0 +1,114 @@
+### ==========================================
+### GLOBAL VARIABLES
+### ==========================================
+@baseUrl = http://localhost:8080
+@authToken = YOUR_JWT_TOKEN_HERE
+@courseId = 65d1a2b3c4e5f67890123456
+
+### ==========================================
+### 1. AUTHENTICATION & USERS
+### ==========================================
+
+### 1a. Register a New Student
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Jane Lily",
+  "email": "jane1@gmail.com",
+  "password": "password123",
+  "role": "ROLE_STUDENT"
+}
+
+###
+
+### 1b. Login to obtain JWT Token
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "jane1@gmail.com",
+  "password": "password123"
+}
+
+### ==========================================
+### 2. COURSES (MAIN ENTITY)
+### ==========================================
+
+### 2a. Fetch All Public Courses
+GET {{baseUrl}}/api/courses
+Content-Type: application/json
+
+###
+
+### 2b. Fetch Course Details by ID
+GET {{baseUrl}}/api/courses/{{courseId}}
+Content-Type: application/json
+
+### ==========================================
+### 3. ENROLMENTS (TRANSACTIONS)
+### ==========================================
+
+### 3a. Enrol Student in Course (Protected Route)
+POST {{baseUrl}}/api/enrolments
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "courseId": "{{courseId}}",
+  "studentName": "Jane Doe"
+}
+
+###
+
+### 3b. TEST VALIDATION: Submit Blank Course ID (Should return 400 Bad Request)
+POST {{baseUrl}}/api/enrolments
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "courseId": "",
+  "studentName": "Jane Doe"
+}
+
+###
+
+### 3c. TEST BUSINESS RULE: Duplicate Enrollment (Should return 400 or 409 Conflict)
+POST {{baseUrl}}/api/enrolments
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "courseId": "{{courseId}}",
+  "studentName": "Jane Doe"
+}
+
+###
+
+### 3d. Get Current Logged-in Student's Enrolments
+GET {{baseUrl}}/api/enrolments/my-courses
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+###
+
+### 3e. Drop Enrolled Course
+DELETE {{baseUrl}}/api/enrolments/{{courseId}}
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+### ==========================================
+### 4. ADMIN & REPORTS
+### ==========================================
+
+### 4a. Get List of Enrolled Students for a Course (Admin Only)
+GET {{baseUrl}}/admin/courses/{{courseId}}/students
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+###
+
+### 4b. Get Admin Analytics / Dashboard Report
+GET {{baseUrl}}/admin/reports/analytics
+Authorization: Bearer {{authToken}}
+Content-Type: application/json

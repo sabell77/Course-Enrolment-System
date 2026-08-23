@@ -1,0 +1,38 @@
+
+
+services:
+  mongodb:
+    image: mongo:latest
+    container_name: enrolment-db
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+  enrolment-api:
+    build:
+      context: ./enrolment
+      dockerfile: Dockerfile
+    container_name: enrolment-api
+    ports:
+      - "5000:8080"
+    environment:
+      - SPRING_DATA_MONGODB_URI=mongodb://mongodb:27017/course_db
+    depends_on:
+      - mongodb
+
+  enrolment-ui:
+    build:
+      context: ./enrolment-frontend  # Path to your React app folder
+      dockerfile: Dockerfile
+    container_name: enrolment-ui
+    ports:
+      - "3000:5173"
+      - "5173:5173"  # Expose Vite's default port for development
+    environment:
+      - REACT_APP_API_URL=http://localhost:5000/api
+    depends_on:
+      - enrolment-api    
+
+volumes:
+  mongo-data:
