@@ -9,7 +9,7 @@ A Spring Boot RESTful API service for managing university course enrolments, stu
 * **Framework:** Java 17 / Spring Boot
 * **Security:** Spring Security + JWT (JSON Web Tokens)
 * **Database:** MongoDB
-* **API Testing:** Postman / Newman
+* **API Testing:** Postman
 
 ---
 
